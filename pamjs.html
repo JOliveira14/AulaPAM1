@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Calculadora Exercício</title>
+
+	<style>
+		body {
+			margin: 0;
+			height: 100vh;
+			background-image: url(backazul.webp);
+			background-repeat: no-repeat;
+			background-size: cover;
+			background-position: center;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			font-family: Arial;
+		}
+
+		.container {
+			background: white;
+			padding: 30px;
+			border-radius: 10px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 4);
+			text-align: center;
+		}
+
+		input {
+			padding: 10px;
+			margin: 5px;
+			width: 120px;
+		}
+
+		button {
+			padding: 10px 16px;
+			margin: 6px;
+			border: none;
+			border-radius: 10px;
+			background: linear-gradient(135deg, #4facfe, #00c6ff);
+			color: white;
+			font-weight: bold;
+			font-size: 14px;
+			cursor: pointer;
+			transition: 0.3s;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+		}
+
+		button:hover {
+			transform: scale(1.05);
+			background: linear-gradient(135deg, #43e97b, #38f9d7);
+			box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+		}
+
+		button:active {
+			transform: scale(0.95);
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="container">
+
+		<h2>Calculadora</h2>
+
+		<input type="number" id="num1" placeholder="Número 1">
+		<input type="number" id="num2" placeholder="Número 2">
+		<input type="number" id="num3" placeholder="Número 3">
+		<input type="number" id="num4" placeholder="Número 4">
+
+		<br><br>
+
+		<button onclick="dobro()">Dobro</button>
+		<button onclick="triplo()">Triplo</button>
+		<button onclick="quadruplo()">Quádruplo</button>
+		<button onclick="quintuplo()">Quíntuplo</button>
+		<button onclick="sextuplo()">Sêxtuplo</button>
+
+		<br>
+
+		<button onclick="quadrado()">Quadrado</button>
+		<button onclick="cubo()">Cubo</button>
+		<button onclick="pot4()">4ª Potência</button>
+		<button onclick="pot5()">5ª Potência</button>
+		<button onclick="pot6()">6ª Potência</button>
+
+		<br>
+
+		<button onclick="media()">Média</button>
+		<button onclick="parImpar()">Par ou Ímpar</button>
+		<button onclick="bhaskara()">Bhaskara</button>
+
+		<h3 id="resultado"></h3>
+
+	</div>
+
+	<script>
+
+		function pegarNum1() {
+			return Number(document.getElementById("num1").value)
+		}
+
+		function dobro() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n * 2)
+		}
+
+		function triplo() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n * 3)
+		}
+
+		function quadruplo() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n * 4)
+		}
+
+		function quintuplo() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n * 5)
+		}
+
+		function sextuplo() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n * 6)
+		}
+
+		function quadrado() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n ** 2)
+		}
+
+		function cubo() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n ** 3)
+		}
+
+		function pot4() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n ** 4)
+		}
+
+		function pot5() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n ** 5)
+		}
+
+		function pot6() {
+			let n = pegarNum1()
+			document.getElementById("resultado").innerText = "Resultado: " + (n ** 6)
+		}
+
+		function media() {
+
+			let n1 = Number(document.getElementById("num1").value)
+			let n2 = Number(document.getElementById("num2").value)
+			let n3 = Number(document.getElementById("num3").value)
+			let n4 = Number(document.getElementById("num4").value)
+
+			let m = (n1 + n2 + n3 + n4) / 4
+
+			document.getElementById("resultado").innerText = "Média: " + m
+
+		}
+
+		function parImpar() {
+
+			let n = pegarNum1()
+
+			if (n % 2 == 0) {
+				document.getElementById("resultado").innerText = "Número PAR"
+			} else {
+				document.getElementById("resultado").innerText = "Número ÍMPAR"
+			}
+
+		}
+
+		function bhaskara() {
+
+			let a = Number(document.getElementById("num1").value)
+			let b = Number(document.getElementById("num2").value)
+			let c = Number(document.getElementById("num3").value)
+
+			let delta = (b * b) - (4 * a * c)
+
+			if (delta < 0) {
+				document.getElementById("resultado").innerText = "Delta negativo, sem solução real"
+			} else {
+
+				let x1 = (-b + Math.sqrt(delta)) / (2 * a)
+				let x2 = (-b - Math.sqrt(delta)) / (2 * a)
+
+				document.getElementById("resultado").innerText = "x1=" + x1 + " | x2=" + x2
+
+			}
+
+		}
+
+	</script>
+
+</body>
+
+</html>
