@@ -1,0 +1,148 @@
+/* Configurações gerais */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    padding: 20px;
+}
+
+/* Cabeçalho */
+header{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1{
+    color: #1565c0;
+    margin-bottom: 10px;
+}
+
+header p{
+    color: #555;
+}
+
+/* Filtro */
+.filtro{
+    margin-bottom: 20px;
+}
+
+.filtro select{
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* Layout principal */
+.container{
+    display: flex;
+    gap: 20px;
+}
+
+/* Produtos e carrinho */
+.produtos,
+.carrinho{
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Títulos */
+.produtos h2,
+.carrinho h2{
+    margin-bottom: 15px;
+    color: #1565c0;
+}
+
+/* Cards dos produtos */
+.produto{
+    background: #f8f9fa;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    transition: 0.3s;
+}
+
+.produto:hover{
+    transform: scale(1.02);
+}
+
+/* Itens do carrinho */
+.itemCarrinho{
+    border-bottom: 1px solid #ddd;
+
+    padding: 10px 0;
+}
+
+/* Botões */
+button{
+    background: #1565c0;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 10px 15px;
+
+    cursor: pointer;
+
+    margin-top: 8px;
+
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #0d47a1;
+}
+
+/* Botões + e - */
+.mais,
+.menos{
+    width: 40px;
+    margin-right: 5px;
+}
+
+/* Total */
+#total{
+    color: green;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Pagamento */
+#pagamento{
+    width: 100%;
+    padding: 10px;
+
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    border-radius: 8px;
+}
+
+/* Parcelamento */
+#parcelamento{
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Responsividade */
+@media(max-width: 900px){
+
+    .container{
+        flex-direction: column;
+    }
+
+}
